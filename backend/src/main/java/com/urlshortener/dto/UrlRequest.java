@@ -2,13 +2,7 @@ package com.urlshortener.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class UrlRequest {
 
     @NotBlank(message = "URL cannot be blank")
@@ -17,4 +11,13 @@ public class UrlRequest {
         message = "Invalid URL format"
     )
     private String originalUrl;
+
+    public UrlRequest() {}
+
+    public UrlRequest(String originalUrl) {
+        this.originalUrl = originalUrl;
+    }
+
+    public String getOriginalUrl() { return originalUrl; }
+    public void setOriginalUrl(String originalUrl) { this.originalUrl = originalUrl; }
 }
